@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration - SMEC E-Cell</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SMEC E-Cell Event</h1>
+  </header>
+
+  <!-- Registration Section -->
+  <section id="registration">
+    <h2>Register for the Event</h2>
+    <form id="registrationForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required><br>
+
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" name="phone" required><br>
+
+      <button type="submit">Register</button>
+    </form>
+    <p id="formStatus"></p>
+
+    <div class="qr-section">
+      <h3>Pay Now</h3>
+      <img src="qr-code.png" alt="QR Code for Payment" width="200">
+      <p>Scan this QR code to complete your payment</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Get in Touch</h2>
+    <p>If you have any questions, feel free to reach us at:</p>
+    <p><a href="mailto:ecell.smec@gmail.com">ecell.smec@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 SMEC E-Cell. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwqxLW0obibvJYz5OjeMiLEIWtW8KD_6gHRxVArN-xDmNazUrTvGBDMBA2Z-bvaMew1rw/exec";
+    const form = document.getElementById("registrationForm");
+    const status = document.getElementById("formStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fetch(scriptURL, { method: "POST", body: new FormData(form)})
+        .then(response => {
+          status.innerHTML = "✅ Registration Successful!";
+          form.reset();
+        })
+        .catch(error => {
+          status.innerHTML = "❌ Error! Please try again.";
+        });
+    });
+  </script>
+</body>
+</html>
